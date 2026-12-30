@@ -33,6 +33,16 @@ An agent loads a skill when it thinks that the skill fits. To make sure that the
 Follow the `tinas` skill for every coding task.
 ```
 
+The details are in reference files next to the skills. With `-g` they are outside your project, so Claude Code needs your permission to read them. To give it once, add this to `~/.claude/settings.json`:
+
+```json
+{
+  "permissions": {
+    "allow": ["Read(~/.claude/skills/tinas*/**)"]
+  }
+}
+```
+
 ## Skills
 
 | Skill | What it does |
