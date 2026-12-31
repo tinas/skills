@@ -64,10 +64,10 @@ The query cache is the source of truth. With TanStack Query:
 - Do not send a request with a missing parameter. Say so in the query options with `skipToken`, not at each place that uses it.
 - Shape the result with `select` or a `computed`. A copy in a store or a `ref` gets old.
 - Use the state the library already has, such as `isPending`, instead of your own loading flag.
-- Prefer `mutate` with callbacks to `mutateAsync` in a `try`.
+- Prefer `mutate` with callbacks to `mutateAsync` in a `try`. The callbacks do what this screen shows, such as a toast or closing a dialog, because they do not run once the component is gone.
 - Page, filters and sorting are part of the query key, and a changed filter goes back to the first page.
 - An update sends what the person changed. A fixed value in the request overwrites real data.
-- Invalidate when the mutation succeeds. The query key tells which data changed.
+- Invalidate in the `onSuccess` of the shared `mutationOptions`, so the data is fresh even when someone leaves before the answer comes. An `onSuccess` that a component adds to these options replaces theirs. The query key tells which data changed.
 
 ## Forms
 
