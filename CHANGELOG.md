@@ -1,5 +1,11 @@
 # tinas-skills
 
+## 0.1.3
+
+### Patch Changes
+
+- 26aa771: The agent invalidates the cache in the shared options of a mutation and keeps only what the screen shows, such as a toast or closing a dialog, in the callbacks of `mutate`. The list stays right when someone leaves the page during a request.
+
 ## 0.1.2
 
 ### Patch Changes
