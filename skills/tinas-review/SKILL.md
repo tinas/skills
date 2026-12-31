@@ -72,9 +72,9 @@ These come up most often, so stop when you see one:
 - a loading or error flag kept by hand
 - a `computed` that only renames, or a `watch` that keeps two values equal
 - a wrapper element, or a prop that equals its default
-- a constant, helper or type that is used once, and an export that nobody uses
+- a constant, helper, type or file that is used once, and an export that nobody uses
 - a condition that also changes something
-- the same block in several files
+- the same block in several files, or a new version of something the repo already has
 - a name that could mean anything
 - a test that was changed only so that it passes
 - a comment that defends the code below it

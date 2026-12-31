@@ -35,7 +35,7 @@ export type OrderStatus = (typeof ORDER_STATUS)[keyof typeof ORDER_STATUS]
 - A type guard checks everything its name claims. One that does not is worse than a cast, because the mistake hides behind a safe name.
 - When code needs at least one item and writes `orders[0]!`, ask for `[Order, ...Order[]]` or return `undefined`. A list that may be empty stays a normal list.
 - Use `satisfies` instead of a cast when you want the check and also the exact values.
-- A type lives with the code that produces the value, in the same file or in a `types.ts` next to it. A `.d.ts` file only extends someone else's module, because `skipLibCheck` hides its errors.
+- A type lives with the code that produces the value, in the same file, or in a `types.ts` next to it when several files need it. A `.d.ts` file only extends someone else's module, because `skipLibCheck` hides its errors.
 - Avoid clever types. When a type takes longer to understand than the code it protects, use a simpler one.
 - Name a type when it is used twice or when its name helps. Otherwise keep it inline.
 

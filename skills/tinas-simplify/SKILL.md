@@ -13,7 +13,7 @@ The result does exactly the same with less to read. The measure is the number of
 
 - Work on the current change only, which is the uncommitted diff or the branch compared with its base.
 - Do not change behaviour. If you find a bug, report it.
-- Do not tidy code around the change. Report what you see there.
+- Do not tidy code around the change. Report what you see there. Existing code that the change should have reused is part of the change.
 - Read the [readability reference](../tinas/references/readability.md) of the `tinas` skill first, and the one for the language of the change.
 
 ## 1. Take pieces away
@@ -23,7 +23,9 @@ Say in one sentence what the change is for. Then go through everything the diff 
 | Piece | It stays when |
 | --- | --- |
 | Helper or composable | It is used more than once, or its name explains a step that is not obvious |
-| Component or file | It has a meaning of its own and the reader does not have to jump back and forth |
+| Component | It has a meaning of its own and the reader does not have to jump back and forth |
+| File | Several files use it, or it is a topic of its own. Otherwise it moves into the file that uses it |
+| Code that does a whole job, such as a request or a format | Nothing in the repo does the same job. Search again, because now you know exactly what it does |
 | Option or parameter | Someone passes a different value today, or it is flexibility that the package is meant to have |
 | Type | It is exported or used twice, or its name helps |
 | Guard, fallback or `try` | You can name the input that reaches it |
@@ -34,7 +36,7 @@ Say in one sentence what the change is for. Then go through everything the diff 
 | Comment | A careful person would break the code without it, and the reason is outside your own code |
 | Edit that the purpose does not need | Never |
 
-Look for the opposite too. When the same logic appears a third time, or one function does two jobs, a new piece makes the code simpler.
+Look for the opposite too. When two places do the same job, or one function does two jobs, a new piece makes the code simpler.
 
 Keep what handles a real case, such as an empty list, a double click or a failed request.
 
@@ -47,7 +49,8 @@ Open each file and read it from the top, as if you were looking for a bug a year
 - Is it easy to trace where a value comes from and what changes it?
 - Do the names tell the story without opening another file?
 - Does the order of the file follow the order in which things happen?
-- Is there a line you had to read twice? Split it.
+- Is there a line you had to read twice? Split it, or give each property its own line.
+- How many files did you open to follow one click? Put together what you always had to read together.
 - Does it look like its siblings?
 - Would every comment help a person who has never seen this code? Rewrite or remove the ones that would not.
 

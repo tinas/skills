@@ -46,7 +46,24 @@ A reader can answer two questions about any value in half a minute. Where does i
 
 - Handle the empty or wrong case first and return early. The main path then needs no extra checks.
 - Split a dense line into named steps. Chained ternaries and long one-liners hide the order of things.
+- An object stays on one line while it is short and flat. When it holds another object, each property gets its own line. Lint usually accepts both, so the choice is yours.
 - A condition only checks. When something also changes data, do it on its own line and name the result.
+
+Here the reader has to take the line apart to see what is sent:
+
+```ts
+updateOrder({ customerId, orderId: id, changes: { isArchived: false } })
+```
+
+Here every value has its own place:
+
+```ts
+updateOrder({
+  customerId,
+  orderId: id,
+  changes: { isArchived: false },
+})
+```
 
 This line looks like a check, but it also adds a book to the cart:
 
@@ -65,11 +82,14 @@ if (!isInCart(book.id)) {
 
 ## How much to split
 
-- Split when the new name says more than the code it replaces, or when a part can change on its own.
-- Do not split when the reader has to open three files to follow one thing. A component or helper that is used once and has no meaning of its own stays where it is used.
-- Two similar places may stay as they are. When the same logic is needed a third time, or when a change in one place must also happen in the other, share it.
+Every new file is one more jump for the reader, so it has to give something back.
+
+- Split a function or a component when the new name says more than the code it replaces, or when a part can change on its own.
+- New code starts in the file that uses it. It gets its own file when a second file needs it, or when it is a topic that a person would look for by its name.
+- That includes a constant, a type and a helper. A folder such as `constants/` is for what several files share, and having one does not mean that every constant goes there. A value used once goes inline, unless its name explains it.
+- A long file is hard to read too. Cut it where one topic ends and the next begins, not into small pieces. Files that a reader always has to open together belong in one file.
+- Code that does the same job in two places is shared, such as a request with its error message or the format of a price. Otherwise a fix reaches only one of them. Code that only looks alike may stay as it is.
 - A few explicit pieces that look alike are better than one piece that a config object steers. The reader sees each case without running the config in their head.
-- A constant used in one file stays in that file. A value used once goes inline, unless its name explains it.
 
 ## Comments
 

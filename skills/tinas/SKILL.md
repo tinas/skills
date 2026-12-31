@@ -41,7 +41,7 @@ If a request, or something it takes for granted, does not fit the code or a rule
 - Write no comments by default. That includes config, CSS, YAML and templates.
 - A comment that stays tells a person why the code is the way it is, in one or two plain sentences they get at first glance.
 - Never leave a note for an agent in the code, and never describe the change you just made. Explanations of a change go in your reply.
-- Readable beats short.
+- Readable beats short. A dense line saves the reader nothing, and neither does a new file for a few lines that only one place uses.
 
 ### Fix the cause, not the case
 
@@ -56,10 +56,11 @@ If a request, or something it takes for granted, does not fit the code or a rule
 
 ### Only what is needed
 
-- Reuse what the repo, the framework or an installed library already has. Search before you write, and tell tinas when something similar is already there.
+- Build on what is there. Before you write a helper, a request, a composable or a component, search the repo, the framework and the installed libraries for one that does the same job. Search for what it does, because it may have another name.
+- When something almost fits, improve it and let both places use it. A second version next to it means that the next fix reaches only one of them. If the improvement is too big for the task, show tinas both ways before you write the second version.
 - Every line must have a use today. Code without one only adds upkeep.
 - Do not handle cases that cannot happen. Before you add a guard, name the input or the click that reaches it.
-- Keep the change to its goal. Report what you notice outside it and leave it alone.
+- Keep the change to its goal. Report what you notice outside it and leave it alone. Existing code that you have to improve to reuse it is part of the goal.
 
 ### Check before you claim
 
@@ -99,7 +100,7 @@ If the request leaves something open, choose the option that is easiest to chang
 
 ## References
 
-Read the ones your files touch before you write or review code. A question about the code rarely needs them.
+Read the ones your files touch before you write or review code. A question about the code rarely needs them. When a long conversation gets summarized, their text is gone, so read them again before you write more code.
 
 | When | Read |
 | --- | --- |
