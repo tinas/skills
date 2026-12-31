@@ -30,8 +30,8 @@ This repo follows its own skills. Read `skills/tinas/SKILL.md` before you change
 The whole repo has one version. The `skills` CLI installs the last commit on `main` and ignores the version, so a merge reaches everyone right away. The version is for people. The changelog tells them what the agent does differently, and the tag is a way back.
 
 - A change to a skill gets a changeset in the same commit. You write it, and tinas reads it together with the change. A typo, the README and this file need none.
-- Patch makes a rule clearer. Minor adds a rule or a skill. Major turns a rule around, or renames or removes a skill. Before 1.0.0 that is a minor too.
-- A release needs something worth telling, so at least one minor or major change. Patches wait for it, which costs nobody anything, because the CLI already installs them from `main`.
+- Patch makes a rule clearer or closes a small gap in a skill. Minor adds a skill, or a rule that changes how a task goes. Major turns a rule around, or renames or removes a skill. Before 1.0.0 that is a minor too.
+- A release can have only patches, as long as the changelog tells people something they will notice. There is no hurry, because the CLI already installs every change from `main`.
 - When a release is worth it, say so in your reply and name what is new. tinas makes it with `pnpm version-packages`, a commit and `pnpm changeset git-tag`.
 
 ## Left out on purpose

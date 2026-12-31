@@ -24,7 +24,7 @@ Respect `minimumReleaseAge` and similar settings. Never go around them to get a 
 Sort the list into three groups.
 
 1. **Patch and minor.** Update them together.
-2. **Major.** One at a time, or together when they belong together, such as a framework and its plugin.
+2. **Major.** One at a time, or together when they belong together, such as a framework and its plugin. A step from `0.3` to `0.4` belongs here too, because before 1.0.0 a breaking change only raises the second number.
 3. **Not now.** A peer dependency does not allow it, a pin has a reason, or the project is no longer maintained.
 
 **Done when** every outdated package is in one group, and each one in the third has its reason.

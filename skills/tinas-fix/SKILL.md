@@ -17,6 +17,8 @@ Write down what someone does, what happens and what should happen.
 
 Then build one command that shows it, such as a test, a script against the running app or a saved request that is sent again. Theories come after it, because without it everything is a guess.
 
+A saved request, a log or a recording often holds a token or the data of a real person. Keep the file outside the repo and let the command read secrets from environment variables. When you show output, write `<hidden>` in their place, because a reply is easily copied into an issue.
+
 Then make the case smaller. Take away one book, one field or one click at a time, as long as it still fails. What is left points at the cause and becomes the test.
 
 If it fails only sometimes, make it more likely first, with a loop, a slow network, a long list or two quick clicks. If you still cannot see it, stop. Say what you tried and what would help, such as a recording or a log. A fix for a bug that nobody has seen is a guess, and tinas decides whether to take it.

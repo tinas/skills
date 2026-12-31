@@ -26,7 +26,7 @@ There are four levels, from weak to strong:
 3. You ran it.
 4. You saw it in the running app.
 
-Take the facts that the change depends on as far as is cheap, and say which level you reached. A result that is not clear is not a pass.
+Take the facts that the change depends on as far as is cheap, and say which level you reached. A result that is not clear is not a pass. A run with data you made up shows what the code does with that data, not that such data exists. For that you need a real response or the documentation.
 
 ## What it could break elsewhere
 

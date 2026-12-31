@@ -29,7 +29,7 @@ export type OrderStatus = (typeof ORDER_STATUS)[keyof typeof ORDER_STATUS]
 ## Types
 
 - Let types flow from their source, such as a schema, a service function or a library. Do not write the same shape twice.
-- `any`, a cast or a `!` usually means that the type is wrong somewhere earlier. Fix it there. An id that is a string in one place and a number in another is the same problem.
+- `any`, a cast or a `!` usually means that the type is wrong somewhere earlier. Fix it there. An id that is a string in one place and a number in another is the same problem. Before you keep one, remove it and run the type check. If nothing fails, it was not needed.
 - Data from outside is `unknown` until a schema has checked it. Use the schema library of the repo and derive the type from the schema.
 - Make a wrong state impossible to write, as the [design reference](design.md) shows. A parameter that is always needed is required, and options that belong together are one object or one union member.
 - A type guard checks everything its name claims. One that does not is worse than a cast, because the mistake hides behind a safe name.
